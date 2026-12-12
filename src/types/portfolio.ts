@@ -2,106 +2,85 @@ export interface SocialLinks {
   github: string;
   linkedin: string;
   email: string;
-  portfolio?: string;
-  whatsapp?: string;
-  whatsappUrl?: string;
+  portfolio: string;
+  whatsapp: string;
+  whatsappUrl: string;
 }
 
 export interface ProfileInfo {
   name: string;
-  status: string;
+  monogram: string;
+  roleLine: string;
   headline: string;
   location: string;
-  shortBio: string;
-  fullBio: string;
+  summary: string[];
   socialLinks: SocialLinks;
   cvUrl: string;
 }
 
-export interface DomainFocus {
+export interface CompetencyGroup {
   id: string;
   title: string;
-  description: string;
-  iconName: string;
-  details: string[];
+  items: string[];
 }
 
-export interface SkillItem {
-  name: string;
-  category: string;
-  iconName?: string;
-}
+export type ProjectCategory = 'All' | 'Full-Stack' | 'AI & CV' | 'Games';
 
-export interface SkillGroup {
-  category: string;
-  description: string;
-  skills: string[];
-}
-
-export interface Project {
+export interface ProjectItem {
   id: string;
   title: string;
-  description: string;
-  category: 'Web' | 'AI / ML' | 'Computer Vision' | 'Game Development' | 'Data';
-  technologies: string[];
-  image?: string;
-  githubUrl?: string;
-  demoUrl?: string;
+  category: Exclude<ProjectCategory, 'All'>;
+  kind: 'Experience Build' | 'Project';
+  year?: string;
+  summary: string;
   overview: string;
-  keyFeatures: string[];
+  highlights: string[];
+  technologies: string[];
+  featured?: boolean;
 }
 
 export interface ExperienceItem {
   id: string;
-  title: string;
+  role: string;
   organization: string;
   period: string;
-  type: 'Work' | 'Organization';
   responsibilities: string[];
+  stack?: string[];
 }
 
 export interface ResearchItem {
   id: string;
   institution: string;
   level: string;
-  period: string;
   title: string;
-  description: string[];
-  dataset?: string;
-  evaluationNote?: string;
+  highlights: string[];
+  metrics: {
+    label: string;
+    value: string;
+  }[];
   technologies: string[];
 }
 
-export interface JourneyItem {
-  year: string;
-  title: string;
-  roleOrField: string;
-  description: string;
-  highlights: string[];
-  isCurrent?: boolean;
-}
-
 export interface EducationItem {
+  id: string;
   institution: string;
   degree: string;
   period: string;
   gpa?: string;
   location: string;
-  details: string[];
 }
 
 export interface CommunityItem {
   id: string;
-  title: string;
+  role: string;
   organization: string;
   period: string;
   responsibilities: string[];
 }
 
 export interface CertificationItem {
+  id: string;
   title: string;
-  issuer?: string;
+  issuer: string;
   year: string;
-  badge?: string;
-  category: string;
 }

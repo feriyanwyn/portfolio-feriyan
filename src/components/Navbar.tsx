@@ -1,156 +1,162 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Command } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { profileData } from '../data/portfolioData';
 
 interface NavbarProps {
-  onOpenCommandPalette: () => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
-const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Research', href: '#research' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Education', href: '#education' },
-  { name: 'Community', href: '#community' },
-  { name: 'Certs', href: '#certifications' },
-  { name: 'Contact', href: '#contact' },
+const navItems = [
+  { label: 'Work', href: '#work' },
+  { label: 'Research', href: '#research' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Background', href: '#background' },
+  { label: 'Contact', href: '#contact' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
-  const [activeSection, setActiveSection] = useState('home');
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    if (!menuOpen) return;
 
-      const sections = navLinks.map(link => link.href.substring(1));
-      const scrollPosition = window.scrollY + 200;
+    firstMobileLinkRef.current?.focus();
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const sectionEl = document.getElementById(sections[i]);
-        if (sectionEl && sectionEl.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i]);
-          break;
-        }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    menuButtonRef.current?.focus();
+  };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#030712]/80 backdrop-blur-xl border-b border-white/10 py-3.5 shadow-2xl shadow-black/40'
-          : 'bg-transparent py-5'
-      }`}
+      className="sticky top-0 z-40 border-b transition-colors"
+      style={{
+        backgroundColor: 'var(--bg)',
+        borderColor: 'var(--border)',
+      }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
         <a
-          href="#home"
-          className="group flex items-center space-x-2 text-xl font-bold font-mono tracking-tight"
+          href="#top"
+          className="inline-flex min-h-[44px] items-center gap-3 rounded-sm pr-2 no-underline"
+          style={{ color: 'var(--text)' }}
         >
-          <span className="text-cyan-400 group-hover:text-cyan-300 transition-colors">&gt;</span>
-          <span className="text-slate-100">feriyan</span>
-          <span className="text-cyan-400 font-bold group-hover:animate-ping">.</span>
-          <span className="hidden sm:inline-block text-xs font-sans px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-            v2.6
+          <span
+            className="font-serif-display inline-flex h-9 w-11 items-center justify-center rounded-sm border text-sm font-semibold tracking-wider"
+            style={{
+              borderColor: 'var(--accent)',
+              backgroundColor: 'var(--accent-soft)',
+              color: 'var(--accent)',
+            }}
+          >
+            {profileData.monogram}
+          </span>
+          <span className="text-sm font-semibold tracking-tight sm:text-base">
+            {profileData.name}
           </span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center space-x-1 glass-panel px-4 py-1.5 rounded-full border-white/10">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.substring(1);
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
-                  isActive
-                    ? 'text-cyan-400 font-semibold'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeNavIndicator"
-                    className="absolute inset-0 bg-cyan-500/15 border border-cyan-500/30 rounded-full shadow-[0_0_12px_rgba(6,182,212,0.3)]"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{link.name}</span>
-              </a>
-            );
-          })}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-[44px] items-center rounded-sm px-3.5 text-sm font-medium transition-colors hover:underline"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Actions (Command Palette Trigger & Mobile Toggle) */}
-        <div className="flex items-center space-x-3">
-          {/* Command Palette Button */}
+        <div className="flex items-center gap-2">
           <button
-            onClick={onOpenCommandPalette}
-            className="flex items-center space-x-2 px-3 py-1.5 text-xs font-mono bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-cyan-400 border border-white/10 hover:border-cyan-500/40 rounded-lg transition-all shadow-sm group"
-            title="Open Command Palette (Ctrl + K)"
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={theme === 'dark'}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-sm border px-3 text-xs font-medium transition-colors"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--surface)',
+              color: 'var(--text)',
+            }}
           >
-            <Command className="w-3.5 h-3.5 text-cyan-400 group-hover:rotate-12 transition-transform" />
-            <span className="hidden md:inline">Command</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-slate-800 text-slate-400 rounded border border-white/10">
-              Ctrl K
-            </kbd>
+            {theme === 'dark' ? (
+              <>
+                <Sun className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Light</span>
+              </>
+            ) : (
+              <>
+                <Moon className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Dark</span>
+              </>
+            )}
           </button>
 
-
-          {/* Mobile Menu Button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg bg-slate-900 border border-white/10 text-slate-300 hover:text-cyan-400 focus:outline-none"
-            aria-label="Toggle Navigation Menu"
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border px-3 text-sm font-medium md:hidden"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--surface)',
+              color: 'var(--text)',
+            }}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {menuOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+            <span>Menu</span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-[#030712]/95 backdrop-blur-2xl border-b border-white/10 overflow-hidden"
-          >
-            <div className="px-4 pt-3 pb-6 space-y-1.5">
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.href.substring(1);
-                return (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                      isActive
-                        ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 font-semibold'
-                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                    }`}
-                  >
-                    {link.name}
-                  </a>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {menuOpen && (
+        <div
+          id="mobile-nav-drawer"
+          className="border-t px-5 py-4 md:hidden"
+          style={{
+            borderColor: 'var(--border)',
+            backgroundColor: 'var(--surface)',
+          }}
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            {navItems.map((item, idx) => (
+              <a
+                key={item.href}
+                ref={idx === 0 ? firstMobileLinkRef : undefined}
+                href={item.href}
+                onClick={closeMenu}
+                className="flex min-h-[44px] items-center rounded-sm px-3 text-base font-medium transition-colors"
+                style={{ color: 'var(--text)' }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
     </header>
   );
-};
+}

@@ -1,200 +1,146 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Download, Mail, MapPin, Code2, BrainCircuit } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '../components/Icons';
+import { Download, ExternalLink, Mail } from 'lucide-react';
 import { profileData } from '../data/portfolioData';
 
-interface HeroSectionProps {
-  onShowToast?: (msg: string) => void;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ onShowToast }) => {
-  const handleDownloadCV = () => {
-    onShowToast?.('Downloading CV...');
-    // Create anchor and trigger download immediately (most reliable approach)
-    const link = document.createElement('a');
-    link.href = '/Feriyan_Eka_Nanda_CV.pdf';
-    link.setAttribute('download', 'Feriyan_Eka_Nanda_CV.pdf');
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-  const floatingTechs = [
-    { name: 'Python', icon: '🐍', top: '12%', left: '10%' },
-    { name: 'React.js', icon: '⚛️', top: '22%', right: '8%' },
-    { name: 'IndoBERT / NLP', icon: '🔥', bottom: '25%', left: '12%' },
-    { name: 'Machine Learning', icon: '🤖', bottom: '15%', right: '10%' },
-    { name: 'Data Entry', icon: '📋', top: '65%', left: '5%' },
-  ];
-
+export function HeroSection() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden">
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="absolute inset-0 pointer-events-none hidden xl:block max-w-7xl mx-auto">
-        {floatingTechs.map((tech, idx) => (
-          <motion.div
-            key={tech.name}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{
-              opacity: 0.75,
-              scale: 1,
-              y: [0, -10, 0],
-            }}
-            transition={{
-              y: { duration: 4 + idx, repeat: Infinity, ease: 'easeInOut' },
-              opacity: { duration: 1 },
-            }}
-            style={{
-              top: tech.top,
-              left: tech.left,
-              right: tech.right,
-              bottom: tech.bottom,
-            }}
-            className="absolute px-3 py-1.5 rounded-xl glass-panel border border-cyan-500/20 text-xs font-mono text-cyan-300 shadow-lg flex items-center space-x-2 backdrop-blur-md"
+    <section id="top" className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-16">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-8">
+          <p
+            className="font-mono-meta mb-4 text-xs font-medium tracking-wide sm:text-sm"
+            style={{ color: 'var(--accent)' }}
           >
-            <span>{tech.icon}</span>
-            <span>{tech.name}</span>
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono mb-8 shadow-[0_0_15px_rgba(6,182,212,0.15)]"
-        >
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-          <span>{profileData.status}</span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-4"
-        >
-          Hi, I'm <span className="text-gradient-cyan">{profileData.name}</span>
-        </motion.h1>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-lg sm:text-2xl md:text-2xl font-semibold text-slate-300 mb-6 flex items-center justify-center gap-2 flex-wrap"
-        >
-          <span className="flex items-center gap-1.5 text-slate-400">
-            Data Entry
-          </span>
-          <span className="text-slate-600">|</span>
-          <span className="flex items-center gap-1.5 text-cyan-400">
-            <Code2 className="w-4 h-4" />
-            Software Developer
-          </span>
-          <span className="text-slate-600">|</span>
-          <span className="flex items-center gap-1.5 text-sky-400">
-            <BrainCircuit className="w-4 h-4" />
-            AI &amp; Machine Learning
-          </span>
-        </motion.h2>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="max-w-2xl mx-auto space-y-4 mb-10"
-        >
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            {profileData.shortBio}
+            {profileData.roleLine}
           </p>
-          <div className="flex items-center justify-center space-x-2 text-xs font-mono text-slate-400">
-            <MapPin className="w-3.5 h-3.5 text-cyan-400" />
-            <span>{profileData.location}</span>
+
+          <h1
+            className="font-serif-display text-[clamp(2.25rem,5vw,3.85rem)] font-medium leading-[1.08] tracking-tight"
+            style={{ color: 'var(--text)' }}
+          >
+            {profileData.headline}
+          </h1>
+
+          <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed sm:text-lg" style={{ color: 'var(--text-muted)' }}>
+            {profileData.summary.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-        >
-          <a
-            href="#projects"
-            className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center justify-center space-x-2 transition-all shadow-lg shadow-cyan-500/25 group"
-            data-cursor="hover"
-          >
-            <span>View Projects</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-
-          <button
-            type="button"
-            onClick={handleDownloadCV}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/10 hover:border-cyan-500/40 text-sm font-semibold flex items-center justify-center space-x-2 transition-all shadow-md group cursor-pointer"
-            data-cursor="hover"
-            title="Download Feriyan Eka Nanda CV (PDF)"
-          >
-            <Download className="w-4 h-4 text-cyan-400 group-hover:translate-y-0.5 transition-transform" />
-            <span>Download CV</span>
-          </button>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="flex items-center justify-center space-x-4"
-        >
-          <a
-            href={profileData.socialLinks.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-xl bg-slate-900/80 text-slate-400 hover:text-cyan-400 border border-white/10 hover:border-cyan-500/30 transition-all hover:scale-110 shadow-sm"
-            title="GitHub"
-            data-cursor="hover"
-          >
-            <GithubIcon className="w-5 h-5" />
-          </a>
-
-          <a
-            href={profileData.socialLinks.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-xl bg-slate-900/80 text-slate-400 hover:text-cyan-400 border border-white/10 hover:border-cyan-500/30 transition-all hover:scale-110 shadow-sm"
-            title="LinkedIn"
-            data-cursor="hover"
-          >
-            <LinkedinIcon className="w-5 h-5" />
-          </a>
-
-          <a
-            href={`mailto:${profileData.socialLinks.email}`}
-            className="p-3 rounded-xl bg-slate-900/80 text-slate-400 hover:text-cyan-400 border border-white/10 hover:border-cyan-500/30 transition-all hover:scale-110 shadow-sm"
-            title="Email"
-            data-cursor="hover"
-          >
-            <Mail className="w-5 h-5" />
-          </a>
-
-          {profileData.socialLinks.whatsapp && (
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href={profileData.socialLinks.whatsappUrl || `https://wa.me/${profileData.socialLinks.whatsapp.replace(/[^0-9]/g, '')}`}
+              href="#work"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-sm px-5 py-2.5 text-sm font-semibold transition-colors"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--on-accent)',
+              }}
+            >
+              View Selected Work
+            </a>
+
+            <a
+              href={profileData.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-xl bg-slate-900/80 text-slate-400 hover:text-emerald-400 border border-white/10 hover:border-emerald-500/30 transition-all hover:scale-110 shadow-sm"
-              title="Chat on WhatsApp"
-              data-cursor="hover"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border px-5 py-2.5 text-sm font-semibold transition-colors"
+              style={{
+                borderColor: 'var(--border)',
+                backgroundColor: 'var(--card)',
+                color: 'var(--text)',
+              }}
             >
-              <WhatsAppIcon className="w-5 h-5 text-emerald-400" />
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Download CV (PDF)</span>
             </a>
-          )}
-        </motion.div>
+
+            <a
+              href="#contact"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-medium underline-offset-4 hover:underline"
+              style={{ color: 'var(--text)' }}
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Contact Feriyan</span>
+            </a>
+          </div>
+        </div>
+
+        <aside
+          aria-label="Profile quick index"
+          className="rounded-md border p-6 lg:col-span-4 lg:self-start"
+          style={{
+            backgroundColor: 'var(--surface)',
+            borderColor: 'var(--border)',
+          }}
+        >
+          <div className="border-b pb-4" style={{ borderColor: 'var(--border)' }}>
+            <p className="font-mono-meta text-xs uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+              Dossier
+            </p>
+            <p className="font-serif-display mt-1 text-xl font-medium" style={{ color: 'var(--text)' }}>
+              {profileData.name}
+            </p>
+          </div>
+
+          <dl className="mt-4 space-y-4 text-sm">
+            <div>
+              <dt className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
+                Based in
+              </dt>
+              <dd className="mt-0.5 font-medium" style={{ color: 'var(--text)' }}>
+                {profileData.location}
+              </dd>
+            </div>
+
+            <div>
+              <dt className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
+                Education
+              </dt>
+              <dd className="mt-0.5 font-medium" style={{ color: 'var(--text)' }}>
+                Gunadarma University (GPA 3.78)
+              </dd>
+              <dd className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                Bachelor of Informatics, 2023 - Present
+              </dd>
+            </div>
+
+            <div>
+              <dt className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
+                Direct Links
+              </dt>
+              <dd className="mt-2 flex flex-col gap-1.5">
+                <a
+                  href={profileData.socialLinks.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center justify-between rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors hover:underline"
+                  style={{
+                    borderColor: 'var(--border)',
+                    backgroundColor: 'var(--card)',
+                    color: 'var(--text)',
+                  }}
+                >
+                  <span>github.com/feriyanwyn</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={profileData.socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center justify-between rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors hover:underline"
+                  style={{
+                    borderColor: 'var(--border)',
+                    backgroundColor: 'var(--card)',
+                    color: 'var(--text)',
+                  }}
+                >
+                  <span>linkedin.com/in/feriyan-eka-nanda</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
   );
-};
+}

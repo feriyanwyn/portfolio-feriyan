@@ -1,98 +1,134 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase, Users, Calendar, ChevronRight } from 'lucide-react';
-import { experienceData } from '../data/portfolioData';
+import { SectionHeader } from '../components/SectionHeader';
+import {
+  competenciesData,
+  experienceData,
+  technicalInterestsData,
+} from '../data/portfolioData';
 
-export const ExperienceSection: React.FC = () => {
+export function ExperienceSection() {
   return (
-    <section id="experience" className="py-24 relative z-10">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-mono mb-3"
-          >
-            <Briefcase className="w-3.5 h-3.5" />
-            <span>WORK & ORGANIZATION</span>
-          </motion.div>
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16"
+    >
+      <SectionHeader
+        id="experience-heading"
+        index="03"
+        title="Experience &amp; Capabilities"
+        subtitle="Software engineering, data operations, and core technical competencies."
+      />
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
-          >
-            Professional <span className="text-gradient-cyan">Experience</span>
-          </motion.h2>
-          <p className="mt-3 text-slate-400 text-sm">
-            Work experience and organizational involvement across multiple roles and environments.
-          </p>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-7">
+          <h3 className="font-mono-meta mb-6 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+            Work Experience
+          </h3>
+
+          <ol className="space-y-8 border-l pl-6" style={{ borderColor: 'var(--border)' }}>
+            {experienceData.map((item) => (
+              <li key={item.id} className="relative">
+                <span
+                  className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2"
+                  style={{
+                    backgroundColor: 'var(--bg)',
+                    borderColor: 'var(--accent)',
+                  }}
+                  aria-hidden="true"
+                />
+
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h4 className="font-serif-display text-xl font-medium" style={{ color: 'var(--text)' }}>
+                    {item.role}
+                  </h4>
+                  <span className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
+                    {item.period}
+                  </span>
+                </div>
+
+                <p className="mt-0.5 text-sm font-semibold" style={{ color: 'var(--accent)' }}>
+                  {item.organization}
+                </p>
+
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                  {item.responsibilities.map((resp) => (
+                    <li key={resp}>{resp}</li>
+                  ))}
+                </ul>
+
+                {item.stack && item.stack.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {item.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono-meta rounded-sm border px-2 py-0.5 text-xs"
+                        style={{
+                          borderColor: 'var(--border)',
+                          backgroundColor: 'var(--surface)',
+                          color: 'var(--text-muted)',
+                        }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
 
-        {/* Vertical Timeline */}
-        <div className="relative border-l-2 border-slate-800 ml-4 sm:ml-32 space-y-10 pl-6 sm:pl-10">
-          {experienceData.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="relative group"
+        <div className="space-y-6 lg:col-span-5">
+          <h3 className="font-mono-meta text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+            Core Competencies
+          </h3>
+
+          {competenciesData.map((group) => (
+            <div
+              key={group.id}
+              className="rounded-md border p-5"
+              style={{
+                backgroundColor: 'var(--card)',
+                borderColor: 'var(--border)',
+              }}
             >
-              {/* Timeline Dot */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-2 w-5 h-5 rounded-full bg-slate-950 border-2 border-cyan-400 group-hover:bg-cyan-400 group-hover:scale-125 transition-all shadow-[0_0_12px_rgba(6,182,212,0.5)] flex items-center justify-center">
-                <div className="w-1.5 h-1.5 rounded-full bg-slate-950" />
+              <h4 className="font-serif-display text-lg font-medium" style={{ color: 'var(--text)' }}>
+                {group.title}
+              </h4>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-sm border px-2.5 py-1 text-xs font-medium"
+                    style={{
+                      borderColor: 'var(--border)',
+                      backgroundColor: 'var(--surface)',
+                      color: 'var(--text)',
+                    }}
+                  >
+                    {skill}
+                  </span>
+                ))}
               </div>
-
-              {/* Year Label (desktop left) */}
-              <div className="sm:absolute sm:-left-36 sm:top-1 text-xs font-mono font-bold text-cyan-400 mb-2 sm:mb-0 sm:text-right sm:w-24">
-                <span className="inline-flex items-center gap-1 bg-cyan-500/10 px-2.5 py-1 rounded-md border border-cyan-500/20">
-                  <Calendar className="w-3 h-3" />
-                  {item.period.split('–')[0].trim()}
-                </span>
-              </div>
-
-              {/* Card */}
-              <div className="glass-card p-6 rounded-2xl border border-white/10 group-hover:border-cyan-500/30 transition-all">
-                <div className="flex items-start justify-between flex-wrap gap-2 mb-3">
-                  <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-slate-400 mt-0.5 font-medium">{item.organization}</p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold border ${
-                      item.type === 'Work'
-                        ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20'
-                        : 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
-                    }`}>
-                      {item.type === 'Work' ? <Briefcase className="w-3 h-3" /> : <Users className="w-3 h-3" />}
-                      {item.type}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs font-mono text-slate-500 mb-4">{item.period}</p>
-
-                <div className="space-y-2 pt-3 border-t border-white/5">
-                  {item.responsibilities.map((resp, rIdx) => (
-                    <div key={rIdx} className="flex items-start text-sm text-slate-300">
-                      <ChevronRight className="w-3.5 h-3.5 text-cyan-400 mr-2 mt-0.5 flex-shrink-0" />
-                      <span className="leading-relaxed">{resp}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+            </div>
           ))}
+
+          <div
+            className="rounded-md border p-5"
+            style={{
+              backgroundColor: 'var(--surface)',
+              borderColor: 'var(--border)',
+            }}
+          >
+            <h4 className="font-mono-meta text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+              Technical Interests
+            </h4>
+            <p className="mt-2.5 text-sm leading-relaxed" style={{ color: 'var(--text)' }}>
+              {technicalInterestsData.join(' · ')}
+            </p>
+          </div>
         </div>
       </div>
     </section>
   );
-};
+}

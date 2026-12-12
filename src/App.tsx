@@ -1,76 +1,106 @@
-import { useState } from 'react';
-import { CustomCursor } from './components/CustomCursor';
-import { ParticleBackground } from './components/ParticleBackground';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
-import { ScrollProgress } from './components/ScrollProgress';
-import { CommandPalette } from './components/CommandPalette';
 import { ProjectModal } from './components/ProjectModal';
 import { Toast } from './components/Toast';
-
-import { HeroSection } from './sections/HeroSection';
-import { AboutSection } from './sections/AboutSection';
-import { SkillsSection } from './sections/SkillsSection';
-import { ExperienceSection } from './sections/ExperienceSection';
-import { ResearchSection } from './sections/ResearchSection';
-import { ProjectsSection } from './sections/ProjectsSection';
-import { EducationSection } from './sections/EducationSection';
-import { CommunitySection } from './sections/CommunitySection';
-import { CertificationsSection } from './sections/CertificationsSection';
-import { TerminalSection } from './sections/TerminalSection';
-import { ContactSection } from './sections/ContactSection';
-
-import type { Project } from './types/portfolio';
 import { profileData } from './data/portfolioData';
+import { BackgroundSection } from './sections/BackgroundSection';
+import { ContactSection } from './sections/ContactSection';
+import { ExperienceSection } from './sections/ExperienceSection';
+import { HeroSection } from './sections/HeroSection';
+import { ResearchSection } from './sections/ResearchSection';
+import { WorkSection } from './sections/WorkSection';
+import type { ProjectItem } from './types/portfolio';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export function App() {
-  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
+      return 'dark';
+    }
+    return 'light';
+  });
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('fen-theme', theme);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   return (
-    <div className="relative min-h-screen bg-[#030712] text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
-      <ParticleBackground />
-      <CustomCursor />
-      <ScrollProgress />
-      <Navbar onOpenCommandPalette={() => setCommandPaletteOpen(true)} />
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      <main className="relative z-10 space-y-0">
-        <HeroSection onShowToast={showToast} />
-        <AboutSection />
-        <SkillsSection />
-        <ExperienceSection />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+
+      <main id="main-content">
+        <HeroSection />
+        <WorkSection onSelectProject={setSelectedProject} />
         <ResearchSection />
-        <ProjectsSection onSelectProject={(p) => setSelectedProject(p)} />
-        <EducationSection />
-        <CommunitySection />
-        <CertificationsSection />
-        <TerminalSection />
-        <ContactSection onShowToast={showToast} />
+        <ExperienceSection />
+        <BackgroundSection />
+        <ContactSection onShowToast={setToastMessage} />
       </main>
 
-      <footer className="relative z-10 border-t border-white/10 bg-[#030712]/90 backdrop-blur-xl py-8 font-sans text-xs text-slate-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center space-x-2">
-            <span className="font-mono text-cyan-400 font-bold">&gt;</span>
-            <span className="font-bold text-slate-200">{profileData.name}</span>
-            <span>© {new Date().getFullYear()} • All Rights Reserved</span>
+      <footer
+        className="border-t py-8"
+        style={{
+          borderColor: 'var(--border)',
+          backgroundColor: 'var(--surface)',
+        }}
+      >
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 text-sm sm:flex-row sm:items-center sm:px-8">
+          <div className="flex items-center gap-3">
+            <span
+              className="font-serif-display rounded-sm border px-2 py-0.5 text-xs font-semibold tracking-wider"
+              style={{
+                borderColor: 'var(--border)',
+                color: 'var(--accent)',
+              }}
+            >
+              {profileData.monogram}
+            </span>
+            <span className="font-medium" style={{ color: 'var(--text)' }}>
+              {profileData.name}
+            </span>
+            <span style={{ color: 'var(--text-muted)' }}>
+              {CURRENT_YEAR}
+            </span>
           </div>
 
-          <div className="flex items-center space-x-2 text-slate-400 font-mono text-[11px]">
-            <span>Crafted with React, Vite &amp; Tailwind CSS</span>
+          <div className="flex flex-wrap items-center gap-4 text-xs" style={{ color: 'var(--text-muted)' }}>
+            <a
+              href={`mailto:${profileData.socialLinks.email}`}
+              className="inline-flex min-h-[44px] items-center hover:underline"
+            >
+              {profileData.socialLinks.email}
+            </a>
+            <a
+              href="#top"
+              className="inline-flex min-h-[44px] items-center font-medium hover:underline"
+              style={{ color: 'var(--text)' }}
+            >
+              Back to top
+            </a>
           </div>
         </div>
       </footer>
-
-      <CommandPalette
-        isOpen={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
-        onShowToast={showToast}
-      />
 
       <ProjectModal
         project={selectedProject}
