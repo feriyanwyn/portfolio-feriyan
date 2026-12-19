@@ -16,14 +16,15 @@ export const profileData: ProfileInfo = {
   headline: 'Building web systems, applied ML pipelines, and reliable data workflows.',
   location: 'Depok, Indonesia',
   summary: [
-    'Undergraduate Informatics student at Universitas Gunadarma with hands-on experience across software development, data entry, data analysis, artificial intelligence, and cybersecurity.',
-    'Experienced in building full-stack web applications, REST APIs, database-driven systems, authentication flows, and Transformer-based NLP research for Indonesian hoax news detection.',
+    'Undergraduate Informatics student at Universitas Gunadarma with experience in software development, data entry, data analysis, artificial intelligence, and cybersecurity. Experienced in developing web applications, REST APIs, database-driven systems, and authentication mechanisms using various programming languages and frameworks.',
+    'Experienced in data processing, machine learning, classification, regression, and natural language processing. Conducted research on Transformer-based Indonesian hoax detection using IndoBERT, machine learning classifiers, GPT-3.5 Turbo, and domain credibility analysis.',
+    'Currently focusing on Artificial Intelligence, Machine Learning, Data Analytics, Software Engineering, and Cybersecurity.',
   ],
   socialLinks: {
     github: 'https://github.com/feriyanwyn',
     linkedin: 'https://linkedin.com/in/feriyan-eka-nanda',
     email: 'feriyanekananda@gmail.com',
-    portfolio: 'https://feriyan-portfolio.vercel.app',
+    portfolio: 'https://portfolio-feriyan.vercel.app',
     whatsapp: '+62 821-2449-7842',
     whatsappUrl: 'https://wa.me/6282124497842',
   },
@@ -91,7 +92,6 @@ export const technicalInterestsData: string[] = [
   'Natural Language Processing',
   'Software Engineering',
   'Web Development',
-  'Cybersecurity',
 ];
 
 export const experienceData: ExperienceItem[] = [
